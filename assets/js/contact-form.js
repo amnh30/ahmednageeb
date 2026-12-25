@@ -33,7 +33,7 @@
       // The send button waits for the captcha: no token, no submission.
       if (!captchaToken(form)) {
         if (errorBox) {
-          errorBox.textContent = 'Please tick the "I am human" box above the Send button first.';
+          errorBox.textContent = 'Please complete the security check above the Send button, then press Send again.';
           errorBox.classList.add('d-block');
         }
         return;
