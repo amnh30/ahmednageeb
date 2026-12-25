@@ -1,0 +1,12 @@
+bi-arrow-up-short
+bi-envelope
+bi-file-earmark-text
+bi-geo-alt
+bi-github
+bi-house
+bi-linkedin
+bi-list
+bi-medium
+bi-person
+bi-telephone
+bi-x

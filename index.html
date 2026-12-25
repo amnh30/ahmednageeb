@@ -9,22 +9,23 @@
   <meta content="Ahmed Nageeb, GRC, governance risk compliance, ISO 27001, SOC 2, PCI DSS, NIST CSF, cybersecurity instructor, SOC analyst, Cairo, Egypt" name="keywords">
 
   <!-- Favicons -->
-  <link href="assets/img/logo.png" rel="icon">
-  <link href="assets/img/logo.png" rel="apple-touch-icon">
+  <link href="assets/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Hero image: start it downloading immediately (it is the largest paint) -->
+  <link rel="preload" as="image" href="assets/img/hero-bg.webp" type="image/webp" fetchpriority="high">
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
@@ -58,7 +59,7 @@
       <ul>
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="#experience"><i class="bi bi-file-earmark-text navicon"></i> Experience</a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
         <li><a href="https://flowcv.com/resume/3isqbp27iu"><i class="bi-file-earmark-text navicon"></i> Download My
             Resume</a></li>
@@ -69,10 +70,13 @@
 
   <main class="main">
 
-    <!-- Hero Section -->
+
     <section id="hero" class="hero section dark-background">
 
-      <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in" class="">
+      <picture>
+        <source srcset="assets/img/hero-bg.webp" type="image/webp">
+        <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in" class="" fetchpriority="high" decoding="async">
+      </picture>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <h2>Ahmed Nageeb</h2>
@@ -81,8 +85,6 @@
       </div>
 
     </section><!-- /Hero Section -->
-
-    <!-- About Section -->
     <section id="about" class="about section">
 
       <!-- Section Title -->
@@ -91,11 +93,303 @@
         <p>I work where governance, risk and compliance meets hands-on security. At Digital Defense Group I lead the implementation and continuous improvement of ISO/IEC 27001 and ISO/IEC 27017, run SOC 2 and PCI DSS compliance programmes, and build the risk management framework behind them: methodology, organisation-wide assessments, control testing and audit readiness. I also teach the 160-hour SOC Analyst programme at AMIT Learning, covering network fundamentals, Linux, CompTIA Security+, attack analysis and SIEM work in QRadar and Splunk. My starting point was network security - Cisco routing and switching, firewalls, VPNs and segmentation - and I hold GRCP, GRCA, IPMP and IDPP from OCEG alongside CC, CEH, GCIH, CyberOps Associate, CompTIA Security+ and CCNA. Arabic is my first language, English is fluent and German is B2.</p>
       </div><!-- End Section Title -->
 
-    </section><!-- /Stats Section -->
+    </section><!-- /About Section -->
+    <!-- Professional Experience Section -->
+    <section id="experience" class="resume section light-background">
 
-    <!-- Skills Section -->
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Professional Experience</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="resume-item">
+              <h4>GRC Specialist</h4>
+              <h5>Nov 2025 - Present</h5>
+              <p><em>DDG - Digital Defense Group</em></p>
+              <ul>
+                <li>Lead the implementation and continuous improvement of the ISO/IEC 27001 and ISO/IEC 27017 information security frameworks, aligned to business objectives and cloud security good practice.</li>
+                <li>Run SOC 2 and PCI DSS compliance programmes: control design, gap analysis, remediation planning and coordination across teams.</li>
+                <li>Built and matured the enterprise risk management framework: risk identification, assessment, treatment and ongoing monitoring.</li>
+                <li>Direct organisation-wide risk assessments and control effectiveness reviews, and prepare evidence and audit readiness.</li>
+                <li>Implement ISO/IEC 22301 business continuity requirements, including business impact analysis, recovery objectives and continuity plans for critical operations.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Cyber Security Instructor</h4>
+              <h5>Mar 2026 - Present</h5>
+              <p><em>AMIT Learning</em></p>
+              <ul>
+                <li>Deliver a 160-hour, 40-session SOC Analyst programme on site: network fundamentals, Linux, CompTIA Security+ (SY0-701), attack analysis and SIEM work in IBM QRadar and Splunk.</li>
+                <li>Teach SOC process end to end - threat detection, incident response, log and network traffic analysis - with hands-on labs.</li>
+                <li>Cover detection engineering, correlation rules, threat hunting, digital forensics and vulnerability assessment, and prepare learners for Security+ and SOC analyst roles.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Head of Cybersecurity Team</h4>
+              <h5>Jan 2025 - Dec 2025</h5>
+              <p><em>IEEE</em></p>
+              <ul>
+                <li>Set the direction of the cybersecurity team and built its workshop programme on ethical hacking, cryptography, digital forensics and network security.</li>
+                <li>Led CTF participation, wrote challenge scenarios and hosted internal competitions.</li>
+                <li>Built partnerships with industry professionals and universities, and mentored a core team of volunteers.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Network Security Engineer (Internship)</h4>
+              <h5>Aug 2025 - Sep 2025</h5>
+              <p><em>Optima Professional Services</em></p>
+              <ul>
+                <li>Hands-on with enterprise network security architecture and vendor solutions: Palo Alto firewalls and Gigamon packet broker for traffic visibility.</li>
+                <li>Worked with Trellix EDR/NDR/XDR and BeyondTrust Password Safe, plus Exabeam and LogRhythm for SIEM, SOAR and UEBA use cases.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Governance, Risk &amp; Cybersecurity Intern</h4>
+              <h5>Jun 2025 - Aug 2025</h5>
+              <p><em>CIB Egypt - FutureVest 2025</em></p>
+              <ul>
+                <li>Worked across governance, cybersecurity and sustainable finance in a banking environment.</li>
+                <li>Covered ESG and governance, sustainable finance instruments, climate and cyber risk, and responsible AI in banking.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Infrastructure and Security - Cisco Cybersecurity Engineer</h4>
+              <h5>Oct 2024 - Jun 2025</h5>
+              <p><em>Digital Egypt Pioneers Initiative (DEPI)</em></p>
+              <ul>
+                <li>Six-month Cisco-backed programme covering cybersecurity operations, CCNA routing and switching, CyberOps Associate and prompt engineering.</li>
+                <li>Configured and managed firewalls, VPNs, intrusion detection and email/web security; performed vulnerability assessment and incident documentation.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>CyberOps Associate Internship</h4>
+              <h5>Sep 2024 - Oct 2024</h5>
+              <p><em>National Telecommunication Institute (NTI)</em></p>
+              <ul>
+                <li>Cisco CyberOps Associate training: security monitoring, incident response, traffic analysis and vulnerability assessment.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Public Relations</h4>
+              <h5>2023 - 2025</h5>
+              <p><em>University Centers for Career Development (UCCD), AUC</em></p>
+              <ul>
+                <li>Organised annual job fairs and handled communication, event planning and coordination.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Co-founder</h4>
+              <h5>May 2018</h5>
+              <p><em>PentaCoders</em></p>
+              <ul>
+                <li>Co-founded a student technical community: workshops, events, speaker negotiation and logistics.</li>
+              </ul>
+            </div><!-- End Resume Item -->
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Professional Experience Section -->
+
+    <!-- Licenses &amp; Certifications Section -->
+    <section id="certifications" class="resume section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Licenses &amp; Certifications</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="resume-item">
+              <h4>GRCP - Governance, Risk and Compliance Professional</h4>
+              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
+              <p>Credential ID 197773005. GRC Capability Model, lines of accountability, integrated action and control, risk and compliance programme design.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>GRCA - Governance, Risk and Compliance Auditor</h4>
+              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
+              <p>Credential ID 198123553. Assurance and audit fundamentals, maturity and effectiveness assessment, evidence gathering.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>IPMP - Integrated Policy Management Professional</h4>
+              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
+              <p>Credential ID 198710905. Policy lifecycle, exception management, enforcement and policy effectiveness measurement.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>IDPP - Integrated Data Privacy Professional</h4>
+              <h5>Issued Nov 2026 - OCEG / GRC Certify</h5>
+              <p>Credential ID 199736700. Privacy principles, privacy by design, privacy controls and incident response.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>ISO/IEC 27001:2022 Lead Implementer</h4>
+              <h5>Issued Oct 2025 (GRCLab) and Aug 2026 (NTI)</h5>
+              <p>ISMS scope, risk assessment and treatment, Statement of Applicability, Annex A controls and audit readiness.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>NIST Cybersecurity Framework (CSF) 2.0</h4>
+              <h5>Core</h5>
+              <p>Framework core, tiers and profiles applied to governance and risk programmes.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>FortiOS 7.6 Administrator</h4>
+              <h5>Issued Aug 2026 - Fortinet</h5>
+              <p>Firewall policy, routing, VPN and security profiles on FortiGate.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>Certified in Cybersecurity (CC)</h4>
+              <h5>ISC2</h5>
+              <p>Security principles, access control, network security, risk management and incident handling.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>CyberOps Associate</h4>
+              <h5>Cisco / NTI</h5>
+              <p>Incident response, threat intelligence, intrusion detection, security monitoring and malware analysis.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>CEH - Certified Ethical Hacker</h4>
+              <h5>EC-Council</h5>
+              <p>Vulnerability assessment, network security tools, exploitation techniques and defensive strategy.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>GCIH - GIAC Certified Incident Handler</h4>
+              <h5>SANS SEC504</h5>
+              <p>Incident handling, attacker techniques, containment, eradication and recovery.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>CompTIA Security+</h4>
+              <h5>CompTIA</h5>
+              <p>Threats and vulnerabilities, architecture, implementation, operations and governance.</p>
+            </div><!-- End Resume Item -->
+
+            <div class="resume-item">
+              <h4>CCNA - Cisco Certified Network Associate</h4>
+              <h5>Cisco</h5>
+              <p>Routing and switching, network fundamentals, IP services, security fundamentals and automation.</p>
+            </div><!-- End Resume Item -->
+
+          </div>
+          
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Licenses &amp; Certifications Section -->
+
+    <section id="projects" class="projects section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Projects</h2>
+        <p>Governance and compliance work, network security builds, and security tooling.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>ISO/IEC 27001:2022 ISMS Implementation</h4>
+              <p>Designed and implemented a full information security management system: scope, information security policy, risk assessment and treatment, risk acceptance criteria, Statement of Applicability, risk treatment plan, audit programme, management reviews and corrective action. Backed by 20+ topic-specific policies and 40+ procedures, built for audit readiness.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>ISO 27001 Handbook</h4>
+              <p>A practical handbook on ISO/IEC 27001:2022 written while studying the standard: the ten main clauses broken down, the Annex A controls explained in plain language, and checklists and templates for risk assessment and risk treatment.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>Enterprise Network Security Infrastructure</h4>
+              <p>Final project for the NTI network security internship: OSPF across nine routers, site-to-site IPsec VPN with ISAKMP, zone-based policy firewall between INSIDE, OUTSIDE and DMZ, TACACS+ and RADIUS for centralised AAA, port security, VLANs and trunking, plus Syslog and NTP. Built and tested in Cisco Packet Tracer with Cisco IOS CLI.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>Enterprise Network Segmentation</h4>
+              <p>VLAN-segmented network for six departments on Cisco multilayer switches, with inter-VLAN routing, dedicated server VLANs for DHCP, email and HTTPS, SSH-only management, encrypted credentials and port security.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>Advanced Vulnerability Scanner (AVS)</h4>
+              <p>Python security assessment tool covering port and OS scanning, SSL certificate validation, web vulnerability checks, subdomain enumeration, reverse IP lookup, CMS detection, CVE scanning, exposed database file detection and DNS records. <a href="https://github.com/amnh30/Advanced-Vulnerability-Scanner" target="_blank" rel="noopener">View on GitHub</a>.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>Network Device Scanner (PyNetScan)</h4>
+              <p>Python and nmap network mapper with a menu-driven interface for standard, quick, detailed and custom-subnet scans. Reports IP, MAC, vendor, OS, open ports and hostnames, and writes results to timestamped files. <a href="https://github.com/amnh30/PyNetScan" target="_blank" rel="noopener">View on GitHub</a>.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="project-item">
+              <h4>Safe-Surf Program - Security Research</h4>
+              <p>Security researcher on a digital safety programme run by Save the Children Egypt in Alexandria: research and analysis on online risks facing children and communities, and community awareness material.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Education Section -->
+    <section id="education" class="resume section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Education</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="resume-item">
+          <h4>Bachelor of Engineering - Electrical and Electronics Engineering</h4>
+          <h5>2020 - 2025</h5>
+          <p><em>Alexandria University, Egypt</em></p>
+          <p>Relevant coursework: cybersecurity, networking, embedded systems, power electronics and control systems.</p>
+        </div><!-- End Resume Item -->
+
+        <div class="resume-item">
+          <h4>Infrastructure and Security - Cisco Cybersecurity Engineer</h4>
+          <h5>Oct 2024 - Jun 2025</h5>
+          <p><em>Digital Egypt Pioneers Initiative (DEPI)</em></p>
+          <p>Cisco-certified track in infrastructure and cybersecurity: CyberOps Associate labs, CCNA network design, and prompt engineering for security analysis.</p>
+        </div><!-- End Resume Item -->
+      
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Education Section -->
+
     <section id="skills" class="skills section light-background">
-      <section id="skills" class="skills section light-background">
 
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
@@ -200,276 +494,6 @@
         </div>
 
       </section><!-- /Skills Section -->
-
-
-
-
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <div class="container section-title" data-aos="fade-up">
-
-        <h2>Education</h2>
-        <div class="resume-item">
-          <h4>Bachelor of Engineering - Electrical and Electronics Engineering</h4>
-          <h5>2020 - 2025</h5>
-          <p><em>Alexandria University, Egypt</em></p>
-          <p>Relevant coursework: cybersecurity, networking, embedded systems, power electronics and control systems.</p>
-        </div><!-- End Resume Item -->
-
-        <div class="resume-item">
-          <h4>Infrastructure and Security - Cisco Cybersecurity Engineer</h4>
-          <h5>Oct 2024 - Jun 2025</h5>
-          <p><em>Digital Egypt Pioneers Initiative (DEPI)</em></p>
-          <p>Cisco-certified track in infrastructure and cybersecurity: CyberOps Associate labs, CCNA network design, and prompt engineering for security analysis.</p>
-        </div><!-- End Resume Item -->
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <h3 class="resume-title">Licenses &amp; Certifications</h3>
-
-            <div class="resume-item">
-              <h4>GRCP - Governance, Risk and Compliance Professional</h4>
-              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
-              <p>Credential ID 197773005. GRC Capability Model, lines of accountability, integrated action and control, risk and compliance programme design.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>GRCA - Governance, Risk and Compliance Auditor</h4>
-              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
-              <p>Credential ID 198123553. Assurance and audit fundamentals, maturity and effectiveness assessment, evidence gathering.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>IPMP - Integrated Policy Management Professional</h4>
-              <h5>Issued Oct 2026 - OCEG / GRC Certify</h5>
-              <p>Credential ID 198710905. Policy lifecycle, exception management, enforcement and policy effectiveness measurement.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>IDPP - Integrated Data Privacy Professional</h4>
-              <h5>Issued Nov 2026 - OCEG / GRC Certify</h5>
-              <p>Credential ID 199736700. Privacy principles, privacy by design, privacy controls and incident response.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>ISO/IEC 27001:2022 Lead Implementer</h4>
-              <h5>Issued Oct 2025 (GRCLab) and Aug 2026 (NTI)</h5>
-              <p>ISMS scope, risk assessment and treatment, Statement of Applicability, Annex A controls and audit readiness.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>NIST Cybersecurity Framework (CSF) 2.0</h4>
-              <h5>Core</h5>
-              <p>Framework core, tiers and profiles applied to governance and risk programmes.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>FortiOS 7.6 Administrator</h4>
-              <h5>Issued Aug 2026 - Fortinet</h5>
-              <p>Firewall policy, routing, VPN and security profiles on FortiGate.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Certified in Cybersecurity (CC)</h4>
-              <h5>ISC2</h5>
-              <p>Security principles, access control, network security, risk management and incident handling.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>CyberOps Associate</h4>
-              <h5>Cisco / NTI</h5>
-              <p>Incident response, threat intelligence, intrusion detection, security monitoring and malware analysis.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>CEH - Certified Ethical Hacker</h4>
-              <h5>EC-Council</h5>
-              <p>Vulnerability assessment, network security tools, exploitation techniques and defensive strategy.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>GCIH - GIAC Certified Incident Handler</h4>
-              <h5>SANS SEC504</h5>
-              <p>Incident handling, attacker techniques, containment, eradication and recovery.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>CompTIA Security+</h4>
-              <h5>CompTIA</h5>
-              <p>Threats and vulnerabilities, architecture, implementation, operations and governance.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>CCNA - Cisco Certified Network Associate</h4>
-              <h5>Cisco</h5>
-              <p>Routing and switching, network fundamentals, IP services, security fundamentals and automation.</p>
-            </div><!-- End Resume Item -->
-
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Professional Experience</h3>
-
-            <div class="resume-item">
-              <h4>GRC Specialist</h4>
-              <h5>Nov 2025 - Present</h5>
-              <p><em>DDG - Digital Defense Group</em></p>
-              <ul>
-                <li>Lead the implementation and continuous improvement of the ISO/IEC 27001 and ISO/IEC 27017 information security frameworks, aligned to business objectives and cloud security good practice.</li>
-                <li>Run SOC 2 and PCI DSS compliance programmes: control design, gap analysis, remediation planning and coordination across teams.</li>
-                <li>Built and matured the enterprise risk management framework: risk identification, assessment, treatment and ongoing monitoring.</li>
-                <li>Direct organisation-wide risk assessments and control effectiveness reviews, and prepare evidence and audit readiness.</li>
-                <li>Implement ISO/IEC 22301 business continuity requirements, including business impact analysis, recovery objectives and continuity plans for critical operations.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Cyber Security Instructor</h4>
-              <h5>Mar 2026 - Present</h5>
-              <p><em>AMIT Learning</em></p>
-              <ul>
-                <li>Deliver a 160-hour, 40-session SOC Analyst programme on site: network fundamentals, Linux, CompTIA Security+ (SY0-701), attack analysis and SIEM work in IBM QRadar and Splunk.</li>
-                <li>Teach SOC process end to end - threat detection, incident response, log and network traffic analysis - with hands-on labs.</li>
-                <li>Cover detection engineering, correlation rules, threat hunting, digital forensics and vulnerability assessment, and prepare learners for Security+ and SOC analyst roles.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Head of Cybersecurity Team</h4>
-              <h5>Jan 2025 - Dec 2025</h5>
-              <p><em>IEEE</em></p>
-              <ul>
-                <li>Set the direction of the cybersecurity team and built its workshop programme on ethical hacking, cryptography, digital forensics and network security.</li>
-                <li>Led CTF participation, wrote challenge scenarios and hosted internal competitions.</li>
-                <li>Built partnerships with industry professionals and universities, and mentored a core team of volunteers.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Network Security Engineer (Internship)</h4>
-              <h5>Aug 2025 - Sep 2025</h5>
-              <p><em>Optima Professional Services</em></p>
-              <ul>
-                <li>Hands-on with enterprise network security architecture and vendor solutions: Palo Alto firewalls and Gigamon packet broker for traffic visibility.</li>
-                <li>Worked with Trellix EDR/NDR/XDR and BeyondTrust Password Safe, plus Exabeam and LogRhythm for SIEM, SOAR and UEBA use cases.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Governance, Risk &amp; Cybersecurity Intern</h4>
-              <h5>Jun 2025 - Aug 2025</h5>
-              <p><em>CIB Egypt - FutureVest 2025</em></p>
-              <ul>
-                <li>Worked across governance, cybersecurity and sustainable finance in a banking environment.</li>
-                <li>Covered ESG and governance, sustainable finance instruments, climate and cyber risk, and responsible AI in banking.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Infrastructure and Security - Cisco Cybersecurity Engineer</h4>
-              <h5>Oct 2024 - Jun 2025</h5>
-              <p><em>Digital Egypt Pioneers Initiative (DEPI)</em></p>
-              <ul>
-                <li>Six-month Cisco-backed programme covering cybersecurity operations, CCNA routing and switching, CyberOps Associate and prompt engineering.</li>
-                <li>Configured and managed firewalls, VPNs, intrusion detection and email/web security; performed vulnerability assessment and incident documentation.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>CyberOps Associate Internship</h4>
-              <h5>Sep 2024 - Oct 2024</h5>
-              <p><em>National Telecommunication Institute (NTI)</em></p>
-              <ul>
-                <li>Cisco CyberOps Associate training: security monitoring, incident response, traffic analysis and vulnerability assessment.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Public Relations</h4>
-              <h5>2023 - 2025</h5>
-              <p><em>University Centers for Career Development (UCCD), AUC</em></p>
-              <ul>
-                <li>Organised annual job fairs and handled communication, event planning and coordination.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Co-founder</h4>
-              <h5>May 2018</h5>
-              <p><em>PentaCoders</em></p>
-              <ul>
-                <li>Co-founded a student technical community: workshops, events, speaker negotiation and logistics.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-    <section id="projects" class="projects section light-background">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Projects</h2>
-        <p>Governance and compliance work, network security builds, and security tooling.</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row">
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>ISO/IEC 27001:2022 ISMS Implementation</h4>
-              <p>Designed and implemented a full information security management system: scope, information security policy, risk assessment and treatment, risk acceptance criteria, Statement of Applicability, risk treatment plan, audit programme, management reviews and corrective action. Backed by 20+ topic-specific policies and 40+ procedures, built for audit readiness.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>ISO 27001 Handbook</h4>
-              <p>A practical handbook on ISO/IEC 27001:2022 written while studying the standard: the ten main clauses broken down, the Annex A controls explained in plain language, and checklists and templates for risk assessment and risk treatment.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>Enterprise Network Security Infrastructure</h4>
-              <p>Final project for the NTI network security internship: OSPF across nine routers, site-to-site IPsec VPN with ISAKMP, zone-based policy firewall between INSIDE, OUTSIDE and DMZ, TACACS+ and RADIUS for centralised AAA, port security, VLANs and trunking, plus Syslog and NTP. Built and tested in Cisco Packet Tracer with Cisco IOS CLI.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>Enterprise Network Segmentation</h4>
-              <p>VLAN-segmented network for six departments on Cisco multilayer switches, with inter-VLAN routing, dedicated server VLANs for DHCP, email and HTTPS, SSH-only management, encrypted credentials and port security.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>Advanced Vulnerability Scanner (AVS)</h4>
-              <p>Python security assessment tool covering port and OS scanning, SSL certificate validation, web vulnerability checks, subdomain enumeration, reverse IP lookup, CMS detection, CVE scanning, exposed database file detection and DNS records. <a href="https://github.com/amnh30/Advanced-Vulnerability-Scanner" target="_blank" rel="noopener">View on GitHub</a>.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>Network Device Scanner (PyNetScan)</h4>
-              <p>Python and nmap network mapper with a menu-driven interface for standard, quick, detailed and custom-subnet scans. Reports IP, MAC, vendor, OS, open ports and hostnames, and writes results to timestamped files. <a href="https://github.com/amnh30/PyNetScan" target="_blank" rel="noopener">View on GitHub</a>.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="project-item">
-              <h4>Safe-Surf Program - Security Research</h4>
-              <p>Security researcher on a digital safety programme run by Save the Children Egypt in Alexandria: research and analysis on online risks facing children and communities, and community awareness material.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact Section -->
     <section id="contact" class="contact section">
 
@@ -514,7 +538,7 @@
               <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
                 <div>
                   <h3>Scan My QR Code</h3>
-                  <img src="qr-code.png" alt="QR Code" style="max-width: 50%; height: auto;">
+                  <img src="qr-code.png" alt="QR Code" loading="lazy" decoding="async" style="max-width: 50%; height: auto;">
                 </div>
               </div><!-- End QR Code Item -->
 
@@ -564,7 +588,7 @@
 
     </section><!-- /Contact Section -->
 
-  </main>
+  </main>  </main>
 
   <footer id="footer" class="footer position-relative light-background">
     <div class="container">
@@ -597,12 +621,7 @@
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
