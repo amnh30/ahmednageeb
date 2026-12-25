@@ -1273,3 +1273,27 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/* Project cards: thumbnail above the title */
+.projects .project-item {
+  margin-bottom: 30px;
+}
+
+.projects .project-item picture {
+  display: block;
+}
+
+.projects .project-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.projects .project-item h4 a {
+  color: inherit;
+}
+
+.projects .project-item h4 a:hover {
+  color: var(--accent-color);
+}
