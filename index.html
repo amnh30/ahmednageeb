@@ -4175,7 +4175,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 <strong>Ahmed Nageeb</strong> · GRC Specialist | Cybersecurity Professional | Cybersecurity Instructor</span>
+      <span>© <span id="copyYear">2026</span> <strong>Ahmed Nageeb</strong> · GRC Specialist | Cybersecurity Professional | Cybersecurity Instructor</span>
     </div>
   </footer>
 
@@ -4188,6 +4188,13 @@
   <script>
     (function () {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Footer copyright year: always four digits, so the swap causes no layout shift.
+      // The markup ships 2026, which is what a visitor without JavaScript keeps seeing.
+      const copyYear = document.getElementById('copyYear');
+      if (copyYear) {
+        copyYear.textContent = String(new Date().getFullYear());
+      }
 
       // Mobile menu drawer toggle
       const menuBtn = document.getElementById('menuBtn');
