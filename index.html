@@ -4539,6 +4539,7 @@
         form.addEventListener('submit', async e => {
           e.preventDefault();
           clearFormError();
+          if (formSuccess) formSuccess.classList.remove('show');
           if (!validateForm()) {
             showToast('Please review the highlighted fields.');
             return;
