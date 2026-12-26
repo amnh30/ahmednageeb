@@ -2837,6 +2837,40 @@
       background: rgba(34, 211, 238, 0.18);
     }
 
+    /* Click-to-ask: certificates, case studies and roles open the chat. */
+    .cert-card[data-cvask],
+    .case-card[data-cvask],
+    .role-card[data-cvask] {
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cert-card[data-cvask]:hover,
+    .case-card[data-cvask]:hover,
+    .role-card[data-cvask]:hover {
+      box-shadow: 0 0 0 1px var(--border-accent), 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .cert-card[data-cvask]:focus-visible,
+    .case-card[data-cvask]:focus-visible,
+    .role-card[data-cvask]:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .cvask-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 12px 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .cvask-hint svg { flex: 0 0 auto; opacity: 0.85; }
+
     .cvchat-chips button {
       font-family: var(--font-sans);
       font-size: 0.74rem;
@@ -5067,7 +5101,7 @@
     </form>
   </section>
 
-  <script src="assets/js/chatbot.js" defer></script>
+  <script src="assets/js/chatbot.js?v=3" defer></script>
 </body>
 </html>
 
