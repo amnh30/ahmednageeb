@@ -1761,7 +1761,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 28px 0 40px;
+      padding: 28px 0 calc(96px + env(safe-area-inset-bottom, 0px));
       color: var(--text-muted);
       font-size: 0.84rem;
     }
@@ -2646,12 +2646,6 @@
 
     .cvchat-launcher[aria-expanded="true"] { opacity: 0; pointer-events: none; }
 
-    /* steps aside while the footer or the contact links pass under it */
-    .cvchat-launcher.is-hidden {
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-    }
 
     .cvchat-open-btn svg { color: var(--accent-cyan); }
 
@@ -2901,8 +2895,7 @@
     /* Phones: the launcher floats bottom-right, clear of the home bar;
        the panel takes the whole screen. */
     @media (max-width: 767px) {
-      /* Keep the hero's contact row out of the launcher's corner so the
-         button can stay visible on the first screen instead of hiding. */
+      /* Keep the mobile contact row clear of the pinned launcher. */
       .hero-channels { padding-right: calc(74px + env(safe-area-inset-right, 0px)); }
       /* On a phone the full pill is wide enough to land on the hero's own
          buttons, so it becomes the same button in a compact round form. */
