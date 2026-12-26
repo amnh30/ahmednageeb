@@ -6,6 +6,20 @@
   // Filled in after the Worker is deployed.
   var ENDPOINT = "https://ahmed-cv-chat.amn951753.workers.dev";
 
+  // ---------------------------------------------------------------------
+  // Booking
+  //
+  // Calendly fills its own form from the link: ?name= and ?email= fill the
+  // two required fields, and ?a1= fills the event's first custom question
+  // ("Please share anything that will help prepare for our meeting."). So
+  // the chat collects the three details and hands over a link that is
+  // already complete - the visitor only picks a time.
+  // ---------------------------------------------------------------------
+  var BOOKING_URL = "https://calendly.com/ahmedmnageeb/book-a-session-with-me";
+  var BOOKING_INTENT = /(\bbook\b|\bbooking\b|\bschedul(e|ed|ing)\b|calendly|\bappointment\b|\bavailab|\bset up a (call|meeting|session)\b|\b(call|meeting|session) with (him|ahmed)\b|\btalk to (him|ahmed)\b)/i;
+  var booking = null; // { step: "topic" | "name" | "email", topic, name, retried }
+  var visitor = { name: "", email: "", topic: "" };
+
   var panel = document.getElementById("cvChatPanel");
   var log = document.getElementById("cvChatLog");
   var form = document.getElementById("cvChatForm");
@@ -148,14 +162,126 @@
     panel.classList.toggle("is-busy", state);
   }
 
-  function ask(question) {
+  function focusInput() {
+    if (input) input.focus({ preventScroll: true });
+  }
+
+  // The link Calendly is handed: name, email and topic already filled in.
+  function bookingLink() {
+    var parts = [];
+    if (visitor.name) parts.push("name=" + encodeURIComponent(visitor.name));
+    if (visitor.email) parts.push("email=" + encodeURIComponent(visitor.email));
+    if (visitor.topic) parts.push("a1=" + encodeURIComponent(visitor.topic));
+    return parts.length ? BOOKING_URL + "?" + parts.join("&") : BOOKING_URL;
+  }
+
+  // One bubble holding the sentence and the booking link as a button.
+  function addBookingLink(lead) {
+    var row = addBubble("bot", lead);
+    var bubble = row ? row.querySelector(".cvchat-bubble") : null;
+    if (!bubble) return;
+    var link = document.createElement("a");
+    link.className = "cvchat-booklink";
+    link.href = bookingLink();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Pick a time";
+    bubble.appendChild(link);
+    scrollDown();
+  }
+
+  function startBooking() {
+    if (visitor.name && visitor.email) {
+      addBookingLink("Your details are still filled in on the booking page - just pick the time that suits you.");
+      focusInput();
+      return;
+    }
+    booking = { step: "topic", topic: "", name: "", retried: false };
+    addBubble("bot", "Happy to set that up. What would you like to talk about? One line is enough.");
+    focusInput();
+  }
+
+  // Three short questions, answered in the chat. Nothing here goes to the
+  // model: the details have to reach Calendly exactly as typed.
+  function handleBookingAnswer(text) {
+    var value = text.replace(/\s+/g, " ").trim();
+
+    if (/^(cancel|stop|never ?mind|nope|no|skip|just (the )?link|just send)\b/i.test(value)) {
+      booking = null;
+      addBookingLink("No problem - here's the booking page as it is; you can fill your details there.");
+      return;
+    }
+
+    if (booking.step === "topic") {
+      booking.topic = value.slice(0, 300);
+      booking.step = "name";
+      addBubble("bot", "Thanks. And your name?");
+      return;
+    }
+
+    if (booking.step === "name") {
+      if (value.length < 2 || !/[\p{L}]/u.test(value)) {
+        if (!booking.retried) {
+          booking.retried = true;
+          addBubble("bot", "Sorry - I didn't catch a name there. What name should go on the booking?");
+          return;
+        }
+      }
+      booking.name = value.slice(0, 80);
+      booking.step = "email";
+      booking.retried = false;
+      addBubble("bot", "Got it. Which email should the confirmation go to?");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      if (!booking.retried) {
+        booking.retried = true;
+        addBubble("bot", "That doesn't look like an email address - mind checking it? Something like name@company.com.");
+        return;
+      }
+      booking = null;
+      addBookingLink("No problem - here's the booking page; you can put the email in there.");
+      return;
+    }
+
+    visitor.name = booking.name;
+    visitor.email = value.slice(0, 120);
+    visitor.topic = booking.topic;
+    booking = null;
+    addBookingLink("All set. Your name, email and topic are already on the booking page - just pick the time.");
+  }
+
+  function ask(question, fromUi) {
     var text = (question || "").trim();
     if (!text || busy) return;
+
+    // A chip, a card or the CV pill is a fresh request, so it ends a
+    // half-finished booking conversation instead of answering it.
+    if (fromUi && booking) booking = null;
+
+    if (booking) {
+      addBubble("user", text);
+      history.push({ role: "user", content: text });
+      if (history.length > 12) history = history.slice(-8);
+      input.value = "";
+      handleBookingAnswer(text);
+      focusInput();
+      return;
+    }
 
     addBubble("user", text);
     history.push({ role: "user", content: text });
 
     input.value = "";
+
+    // Booking questions are answered here rather than by the model, so the
+    // details end up in the link exactly as the visitor typed them.
+    if (BOOKING_INTENT.test(text)) {
+      startBooking();
+      return;
+    }
+
     setBusy(true);
     var typing = addTyping();
 
@@ -217,6 +343,7 @@
   var cvSent = false;
 
   function sendCv() {
+    booking = null;
     addBubble("user", "Send me the CV");
     var row = addBubble("bot", "Here is Ahmed's CV as a PDF - the download starts on its own, and this link stays here if you want it again.");
     var bubble = row ? row.querySelector(".cvchat-bubble") : null;
@@ -242,7 +369,7 @@
       var cv = event.target.closest("#cvChatCv");
       if (cv) { sendCv(); return; }
       var btn = event.target.closest("button[data-q]");
-      if (btn) ask(btn.getAttribute("data-q"));
+      if (btn) ask(btn.getAttribute("data-q"), true);
     });
   }
 
@@ -311,7 +438,7 @@
     if (!question) return;
     event.preventDefault();
     open();
-    ask(question);
+    ask(question, true);
   });
 
   document.addEventListener("keydown", function (event) {
@@ -324,6 +451,6 @@
     var question = card.getAttribute("data-cvask");
     if (!question) return;
     open();
-    ask(question);
+    ask(question, true);
   });
 })();
