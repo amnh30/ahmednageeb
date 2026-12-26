@@ -35,12 +35,6 @@
     if (isOpen()) return;
     lastFocus = document.activeElement;
     panel.removeAttribute("hidden");
-    // The starter row comes back every time the chat is opened and hides again
-    // after the first message of that session.
-    if (chips) {
-      chips.removeAttribute("hidden");
-      chips.querySelectorAll("button[hidden]").forEach(function (b) { b.removeAttribute("hidden"); });
-    }
     if (launcher) launcher.setAttribute("aria-expanded", "true");
     document.body.classList.add("cvchat-open");
     if (fullscreenLayout()) document.documentElement.classList.add("cvchat-locked");
@@ -158,7 +152,6 @@
     var text = (question || "").trim();
     if (!text || busy) return;
 
-    if (chips) chips.setAttribute("hidden", "");
     addBubble("user", text);
     history.push({ role: "user", content: text });
 
@@ -224,7 +217,6 @@
   var cvSent = false;
 
   function sendCv() {
-    if (chips) chips.setAttribute("hidden", "");
     addBubble("user", "Send me the CV");
     var row = addBubble("bot", "Here is Ahmed's CV as a PDF - the download starts on its own, and this link stays here if you want it again.");
     var bubble = row ? row.querySelector(".cvchat-bubble") : null;
