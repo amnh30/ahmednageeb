@@ -247,7 +247,84 @@
     });
   }
 
+  // Click-to-ask: every certificate, case study and role card is a press
+  // target that opens the chat with a question about that specific item.
+  function flatText(el) {
+    return (el ? el.textContent : "").replace(/\s+/g, " ").trim();
+  }
+
+  function questionForCard(card) {
+    if (card.classList.contains("cert-card")) {
+      var acronym = flatText(card.querySelector(".cert-acronym"));
+      var title = flatText(card.querySelector(".cert-title"));
+      var name = acronym || title;
+      if (acronym && title && title.toLowerCase().indexOf(acronym.toLowerCase()) === -1) {
+        name = acronym + " (" + title + ")";
+      }
+      return name ? "What is " + name + " and why does it matter for Ahmed's work?" : "";
+    }
+    if (card.classList.contains("case-card")) {
+      var heading = flatText(card.querySelector("h3"));
+      return heading ? "Tell me about the " + heading + " project." : "";
+    }
+    if (card.classList.contains("role-card")) {
+      var role = flatText(card.querySelector(".role-title"));
+      var org = flatText(card.querySelector(".role-org a")) || flatText(card.querySelector(".role-org"));
+      if (!role) return "";
+      return org
+        ? "What does Ahmed do as " + role + " at " + org + "?"
+        : "Tell me about Ahmed's " + role + " role.";
+    }
+    return "";
+  }
+
+  (function wireClickToAsk() {
+    var cards = document.querySelectorAll("#certGrid .cert-card, #projects .case-card, #experience .role-card");
+    var wired = 0;
+    Array.prototype.forEach.call(cards, function (card) {
+      var question = questionForCard(card);
+      if (!question) return;
+      card.setAttribute("data-cvask", question);
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Ask the assistant about this entry");
+      wired += 1;
+    });
+    if (!wired) return;
+    var heads = document.querySelectorAll("#certifications .section-head, #projects .section-head, #experience .section-head");
+    Array.prototype.forEach.call(heads, function (head) {
+      if (head.querySelector(".cvask-hint")) return;
+      var hint = document.createElement("p");
+      hint.className = "cvask-hint";
+      hint.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+        '<span>Press any entry to ask the assistant about it</span>';
+      head.appendChild(hint);
+    });
+  })();
+
+  document.addEventListener("click", function (event) {
+    var card = event.target.closest ? event.target.closest("[data-cvask]") : null;
+    if (!card) return;
+    if (event.target.closest("a, button, input, textarea, select, summary, label")) return;
+    var selection = window.getSelection ? String(window.getSelection()) : "";
+    if (selection.trim()) return;
+    var question = card.getAttribute("data-cvask");
+    if (!question) return;
+    event.preventDefault();
+    open();
+    ask(question);
+  });
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && isOpen()) close();
+    if (event.key !== "Enter" && event.key !== " ") return;
+    var active = document.activeElement;
+    var card = active && active.closest ? active.closest("[data-cvask]") : null;
+    if (!card) return;
+    event.preventDefault();
+    var question = card.getAttribute("data-cvask");
+    if (!question) return;
+    open();
+    ask(question);
   });
 })();
