@@ -2253,14 +2253,6 @@
       pointer-events: none;
     }
 
-    .captcha-field {
-      display: flex;
-      justify-content: center;
-      margin-top: 22px;
-      margin-bottom: 4px;
-      min-height: 78px;
-    }
-
     .form-error {
       display: none;
       margin-top: 16px;
@@ -4459,10 +4451,7 @@
             <span class="badge badge-current">Replies via Email</span>
           </div>
 
-          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="f91fcf8b-07e2-481a-9a64-b0c25950c9f8" />
-            <input type="hidden" name="from_name" value="Ahmed Nageeb Portfolio" />
-            <input type="hidden" name="subject" id="cfSubject" value="Portfolio enquiry" />
+          <form id="contactForm" action="https://ahmed-cv-contact.amn951753.workers.dev/contact" method="POST" novalidate>
             <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
             <div class="form-grid">
               <div class="field" id="fieldName">
@@ -4503,9 +4492,7 @@
               </div>
             </div>
 
-            <div class="captcha-field">
-              <div class="h-captcha" data-captcha="true"></div>
-            </div>
+            <div id="contactTurnstile" data-sitekey="0x4AAAAAAHCvTO7iaSQC4PgL" data-action="contact_submit" data-execution="execute"></div>
 
             <p class="form-error" id="formError" role="alert"></p>
 
@@ -4523,7 +4510,7 @@
                 </button>
               </div>
               <span class="form-privacy">
-                Sent straight to Ahmed's inbox and protected by hCaptcha. Your details are only used to reply to you.
+                Contact messages are sent to Ahmed's inbox via <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>, and details are used to reply. This form uses Cloudflare Turnstile to help prevent spam; see Cloudflare's <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Turnstile Privacy Addendum</a>.
               </span>
             </div>
           </form>
@@ -4533,7 +4520,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               Message sent
             </div>
-            <p id="formSuccessText">Your message has been delivered to Ahmed's inbox.</p>
+            <p id="formSuccessText">Your message has been sent to Ahmed.</p>
           </div>
         </div>
       </div>
@@ -4800,7 +4787,7 @@
         reveals.forEach(el => el.classList.add('in-view'));
       }
 
-      // Contact form: Web3Forms submission with hCaptcha
+      // Contact form: Turnstile verification through a Cloudflare Worker, then Resend email delivery
       const form = document.getElementById('contactForm');
       const cfName = document.getElementById('cfName');
       const cfEmail = document.getElementById('cfEmail');
@@ -4817,7 +4804,12 @@
       const submitBtn = document.getElementById('cfSubmit');
       const copyFormBtn = document.getElementById('copyFormBtn');
       const resetFormBtn = document.getElementById('resetFormBtn');
-      const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+      const CONTACT_WORKER_ENDPOINT = form ? form.action : '';
+      const turnstileHost = document.getElementById('contactTurnstile');
+      let turnstileWidgetId = null;
+      let turnstileReady = false;
+      let pendingFormData = null;
+      const submitButtonMarkup = submitBtn ? submitBtn.innerHTML : '';
       const CONTACT_EMAIL = 'ahmednageeb1307@gmail.com';
 
       function showFormError(msg) {
@@ -4831,22 +4823,76 @@
         formError.classList.remove('show');
       }
 
-      // hCaptcha token: the widget writes a hidden field into the form; fall back to the API
-      function captchaToken() {
-        if (form) {
-          const field = form.querySelector('[name="h-captcha-response"]');
-          if (field && field.value) return String(field.value).trim();
-        }
-        if (window.hcaptcha && typeof window.hcaptcha.getResponse === 'function') {
-          try { return String(window.hcaptcha.getResponse() || '').trim(); } catch (e) { return ''; }
-        }
-        return '';
+      function setSubmitBusy(busy) {
+        if (!submitBtn) return;
+        submitBtn.disabled = busy;
+        if (busy) submitBtn.textContent = 'Sending...';
+        else submitBtn.innerHTML = submitButtonMarkup;
       }
-      function resetCaptcha() {
-        if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
-          try { window.hcaptcha.reset(); } catch (e) { /* widget not ready */ }
+
+      function resetTurnstile() {
+        if (window.turnstile && turnstileWidgetId !== null) {
+          try { window.turnstile.reset(turnstileWidgetId); } catch (e) { /* widget not ready */ }
+        }
+        pendingFormData = null;
+      }
+
+      function onTurnstileError() {
+        showFormError('The security check could not run. Please try again.');
+        setSubmitBusy(false);
+        resetTurnstile();
+      }
+
+      async function sendContactMessage(token) {
+        if (!token || !pendingFormData) {
+          onTurnstileError();
+          return;
+        }
+        pendingFormData.set('cf-turnstile-response', token);
+        try {
+          const res = await fetch(CONTACT_WORKER_ENDPOINT, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: pendingFormData
+          });
+          let data = {};
+          try { data = await res.json(); } catch (err) { data = {}; }
+          if (res.ok && data.success) {
+            if (formSuccess) formSuccess.classList.add('show');
+            form.reset();
+            if (charCount) charCount.textContent = '0 / 1200';
+            resetTurnstile();
+            showToast('Message sent.');
+          } else {
+            const reason = data && data.message ? data.message : 'The form service rejected the message.';
+            showFormError('Message not sent: ' + reason + ' Please try again, or email ' + CONTACT_EMAIL + ' directly.');
+            resetTurnstile();
+          }
+        } catch (err) {
+          showFormError('Message not sent: the network request failed. Check your connection and try again, or email ' + CONTACT_EMAIL + ' directly.');
+          resetTurnstile();
+        } finally {
+          setSubmitBusy(false);
         }
       }
+
+      window.onTurnstileLoad = function () {
+        if (!window.turnstile || !turnstileHost) return;
+        try {
+          turnstileWidgetId = window.turnstile.render(turnstileHost, {
+            sitekey: turnstileHost.dataset.sitekey,
+            action: turnstileHost.dataset.action,
+            execution: turnstileHost.dataset.execution,
+            callback: sendContactMessage,
+            'error-callback': onTurnstileError,
+            'expired-callback': onTurnstileError,
+            'timeout-callback': onTurnstileError
+          });
+          turnstileReady = true;
+        } catch (e) {
+          turnstileReady = false;
+        }
+      };
 
       if (cfMessage && charCount) {
         cfMessage.addEventListener('input', () => {
@@ -4899,7 +4945,7 @@
       }
 
       if (form) {
-        form.addEventListener('submit', async e => {
+        form.addEventListener('submit', e => {
           e.preventDefault();
           clearFormError();
           if (formSuccess) formSuccess.classList.remove('show');
@@ -4907,47 +4953,18 @@
             showToast('Please review the highlighted fields.');
             return;
           }
-          if (!captchaToken()) {
-            showFormError('Please complete the security check above the Send button, then press Send again.');
+          if (!turnstileReady || turnstileWidgetId === null) {
+            showFormError('The security check is still loading. Please try again in a moment.');
             return;
           }
           const name = cfName.value.trim();
           const org = cfOrg.value.trim();
-          if (cfSubject) {
-            cfSubject.value = `[${cfTopic.value}] Portfolio enquiry from ${name}${org ? ' (' + org + ')' : ''}`;
-          }
-          const label = submitBtn ? submitBtn.innerHTML : '';
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-          }
+          pendingFormData = new FormData(form);
+          setSubmitBusy(true);
           try {
-            const res = await fetch(WEB3FORMS_ENDPOINT, {
-              method: 'POST',
-              headers: { Accept: 'application/json' },
-              body: new FormData(form)
-            });
-            let data = {};
-            try { data = await res.json(); } catch (err) { data = {}; }
-            if (res.ok && data.success) {
-              if (formSuccess) formSuccess.classList.add('show');
-              form.reset();
-              if (charCount) charCount.textContent = '0 / 1200';
-              resetCaptcha();
-              showToast('Message sent.');
-            } else {
-              const reason = data && data.message ? data.message : 'The form service rejected the message.';
-              showFormError('Message not sent: ' + reason + ' Please try again, or email ' + CONTACT_EMAIL + ' directly.');
-              resetCaptcha();
-            }
+            window.turnstile.execute(turnstileWidgetId);
           } catch (err) {
-            showFormError('Message not sent: the network request failed. Check your connection and try again, or email ' + CONTACT_EMAIL + ' directly.');
-            resetCaptcha();
-          } finally {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = label;
-            }
+            onTurnstileError();
           }
         });
       }
@@ -4971,12 +4988,12 @@
           if (formSuccess) formSuccess.classList.remove('show');
           if (charCount) charCount.textContent = '0 / 1200';
           clearFormError();
-          resetCaptcha();
+          resetTurnstile();
         });
       }
     })();
   </script>
-  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 
   <!-- CV chat: answers about Ahmed, grounded in his CV only -->
 
