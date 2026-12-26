@@ -224,6 +224,7 @@
   var cvSent = false;
 
   function sendCv() {
+    if (chips) chips.setAttribute("hidden", "");
     addBubble("user", "Send me the CV");
     var row = addBubble("bot", "Here is Ahmed's CV as a PDF - the download starts on its own, and this link stays here if you want it again.");
     var bubble = row ? row.querySelector(".cvchat-bubble") : null;
