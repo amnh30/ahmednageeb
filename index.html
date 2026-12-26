@@ -2806,6 +2806,37 @@
 
     .cvchat-chips[hidden] { display: none; }
 
+    .cvchat-chips button[hidden] { display: none; }
+
+    .cvchat-chips button.cvchat-cv {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-cyan);
+      border-color: var(--border-accent);
+      background: var(--accent-cyan-soft);
+    }
+
+    .cvchat-cvlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 7px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+    }
+
+    .cvchat-cvlink:hover {
+      background: rgba(34, 211, 238, 0.18);
+    }
+
     .cvchat-chips button {
       font-family: var(--font-sans);
       font-size: 0.74rem;
@@ -5017,10 +5048,14 @@
     </div>
 
     <div class="cvchat-chips" id="cvChatChips">
-      <button type="button" data-q="What is Ahmed's current role?">Current role</button>
-      <button type="button" data-q="Which certifications does Ahmed hold?">Certifications</button>
-      <button type="button" data-q="What did he do on the ISO 27001 implementation project at BLITZX?">BLITZX ISMS</button>
-      <button type="button" data-q="Which frameworks and standards has he worked with?">Frameworks</button>
+      <button type="button" data-q="What is Ahmed's professional experience?">What's his experience?</button>
+      <button type="button" data-q="Where does he work now?">Where does he work now?</button>
+      <button type="button" data-q="Which certifications does he hold?">What certifications does he hold?</button>
+      <button type="button" data-q="Which frameworks and standards has he worked with?">What frameworks does he know?</button>
+      <button type="button" class="cvchat-cv" id="cvChatCv" aria-label="Send me Ahmed's CV as a PDF">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Send me the CV
+      </button>
     </div>
 
     <form class="cvchat-form" id="cvChatForm" autocomplete="off">
