@@ -35,6 +35,12 @@
     if (isOpen()) return;
     lastFocus = document.activeElement;
     panel.removeAttribute("hidden");
+    // The starter row comes back every time the chat is opened and hides again
+    // after the first message of that session.
+    if (chips) {
+      chips.removeAttribute("hidden");
+      chips.querySelectorAll("button[hidden]").forEach(function (b) { b.removeAttribute("hidden"); });
+    }
     if (launcher) launcher.setAttribute("aria-expanded", "true");
     document.body.classList.add("cvchat-open");
     if (fullscreenLayout()) document.documentElement.classList.add("cvchat-locked");
@@ -152,7 +158,7 @@
     var text = (question || "").trim();
     if (!text || busy) return;
 
-    if (chips) chips.querySelectorAll("button[data-q]").forEach(function (b) { b.setAttribute("hidden", ""); });
+    if (chips) chips.setAttribute("hidden", "");
     addBubble("user", text);
     history.push({ role: "user", content: text });
 
