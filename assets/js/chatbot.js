@@ -12,6 +12,7 @@
   var input = document.getElementById("cvChatInput");
   var sendBtn = document.getElementById("cvChatSend");
   var chips = document.getElementById("cvChatChips");
+  var cvBtn = document.getElementById("cvChatCv");
   var launcher = document.getElementById("cvChatLauncher");
   var closeBtn = document.getElementById("cvChatClose");
   if (!panel || !form || !log) return;
@@ -151,7 +152,7 @@
     var text = (question || "").trim();
     if (!text || busy) return;
 
-    if (chips) chips.setAttribute("hidden", "");
+    if (chips) chips.querySelectorAll("button[data-q]").forEach(function (b) { b.setAttribute("hidden", ""); });
     addBubble("user", text);
     history.push({ role: "user", content: text });
 
@@ -213,8 +214,34 @@
     ask(input.value);
   });
 
+  var CV_URL = "https://amnh30.github.io/ahmednageeb/assets/Ahmed-Nageeb-CV.pdf";
+  var cvSent = false;
+
+  function sendCv() {
+    addBubble("user", "Send me the CV");
+    var row = addBubble("bot", "Here is Ahmed's CV as a PDF - the download starts on its own, and this link stays here if you want it again.");
+    var bubble = row ? row.querySelector(".cvchat-bubble") : null;
+    if (bubble) {
+      var link = document.createElement("a");
+      link.className = "cvchat-cvlink";
+      link.href = CV_URL;
+      link.setAttribute("download", "Ahmed-Nageeb-CV.pdf");
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+      link.textContent = "Download Ahmed's CV (PDF)";
+      bubble.appendChild(link);
+      if (!cvSent) {
+        cvSent = true;
+        try { link.click(); } catch (err) { /* the visible link still works */ }
+      }
+    }
+    if (input) input.focus({ preventScroll: true });
+  }
+
   if (chips) {
     chips.addEventListener("click", function (event) {
+      var cv = event.target.closest("#cvChatCv");
+      if (cv) { sendCv(); return; }
       var btn = event.target.closest("button[data-q]");
       if (btn) ask(btn.getAttribute("data-q"));
     });
