@@ -2806,6 +2806,22 @@
 
     .cvchat-chips[hidden] { display: none; }
 
+    /* On a phone the row stays on one swipeable line so it never eats the log. */
+    @media (max-width: 520px) {
+      .cvchat-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 12px;
+      }
+
+      .cvchat-chips::-webkit-scrollbar { display: none; }
+
+      .cvchat-chips button { flex: 0 0 auto; white-space: nowrap; }
+    }
+
     .cvchat-chips button[hidden] { display: none; }
 
     .cvchat-chips button.cvchat-cv {
@@ -5101,7 +5117,7 @@
     </form>
   </section>
 
-  <script src="assets/js/chatbot.js?v=5" defer></script>
+  <script src="assets/js/chatbot.js?v=6" defer></script>
 </body>
 </html>
 
