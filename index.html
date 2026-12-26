@@ -2726,6 +2726,7 @@
 
     .cvchat-log {
       flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 14px;
@@ -2802,6 +2803,7 @@
       flex-wrap: wrap;
       gap: 6px;
       padding: 0 14px 10px;
+      flex: 0 0 auto;
     }
 
     .cvchat-chips[hidden] { display: none; }
@@ -2908,6 +2910,7 @@
 
     .cvchat-form {
       display: flex;
+      flex: 0 0 auto;
       gap: 8px;
       padding: 10px 12px 8px;
       border-top: 1px solid var(--border-subtle);
@@ -5117,7 +5120,7 @@
     </form>
   </section>
 
-  <script src="assets/js/chatbot.js?v=6" defer></script>
+  <script src="assets/js/chatbot.js?v=7" defer></script>
 </body>
 </html>
 
