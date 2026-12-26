@@ -38,7 +38,6 @@
     document.body.classList.add("cvchat-open");
     if (fullscreenLayout()) document.documentElement.classList.add("cvchat-locked");
     scrollDown();
-    applyLauncherVisibility();
     syncViewport();
     window.setTimeout(function () { if (input) input.focus({ preventScroll: true }); }, 60);
   }
@@ -50,7 +49,6 @@
     document.body.classList.remove("cvchat-open");
     document.documentElement.classList.remove("cvchat-locked");
     clearViewport();
-    applyLauncherVisibility();
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
   }
 
@@ -75,67 +73,15 @@
     }
     scrollDown();
   }
-
-  // The floating button steps aside whenever it would sit on top of the footer,
-  // the contact links, the hero buttons, the contact section or the nav.
-  var GUARD_SELECTOR = "footer, .hero-channels, .hero-cta-row a, .hero-cta-row button, #contact a, #contact button, .navbar a, .navbar button";
-
-  function pointBlocked() {
-    if (!launcher) return false;
-    var r = launcher.getBoundingClientRect();
-    if (!r.width) return false;
-    var points = [
-      [r.left + 6, r.top + 6],
-      [r.right - 6, r.top + 6],
-      [r.left + 6, r.bottom - 6],
-      [r.right - 6, r.bottom - 6],
-      [(r.left + r.right) / 2, (r.top + r.bottom) / 2]
-    ];
-    var previous = launcher.style.pointerEvents;
-    launcher.style.pointerEvents = "none";
-    var hit = false;
-    for (var i = 0; i < points.length && !hit; i++) {
-      var stack = document.elementsFromPoint(points[i][0], points[i][1]) || [];
-      for (var j = 0; j < stack.length; j++) {
-        var el = stack[j];
-        if (!el || el === launcher || (launcher.contains && launcher.contains(el))) continue;
-        if (el.closest && el.closest("footer")) { hit = true; break; }
-        var target = el.closest ? el.closest("a, button, input, select, textarea") : null;
-        if (target && target.closest(GUARD_SELECTOR)) { hit = true; break; }
-      }
-    }
-    launcher.style.pointerEvents = previous;
-    return hit;
-  }
-
-  function applyLauncherVisibility() {
-    if (!launcher) return;
-    launcher.classList.toggle("is-hidden", !isOpen() && pointBlocked());
-  }
-
-  var ticking = false;
-  function onViewportChange() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      ticking = false;
-      applyLauncherVisibility();
-    });
-  }
-
-  window.addEventListener("scroll", onViewportChange, { passive: true });
-  window.addEventListener("resize", function () {
-    applyLauncherVisibility();
-    syncViewport();
-  });
+  // Keep chat panel sizing in sync with the viewport and mobile keyboard.
+  window.addEventListener("resize", syncViewport);
   window.addEventListener("orientationchange", function () {
-    window.setTimeout(function () { applyLauncherVisibility(); syncViewport(); }, 250);
+    window.setTimeout(syncViewport, 250);
   });
   if (vv) {
     vv.addEventListener("resize", syncViewport);
     vv.addEventListener("scroll", syncViewport);
   }
-  applyLauncherVisibility();
 
   function scrollDown() {
     log.scrollTop = log.scrollHeight;
