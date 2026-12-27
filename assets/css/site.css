@@ -1763,6 +1763,15 @@
       align-self: center;
     }
 
+    .contact-cta {
+      height: 36px;
+      padding: 0 16px;
+      gap: 8px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      align-self: center;
+    }
+
     .contact-pills {
       display: flex;
       flex-wrap: wrap;
