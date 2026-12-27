@@ -92,17 +92,13 @@
       var tr = document.createElement('tr');
       tr.innerHTML = '<td class="title-cell"></td><td class="num" data-k="L">' + r.l + '</td><td class="num" data-k="I">' + r.i +
         '</td><td class="num" data-k="Score">' + r.score + '</td><td><span class="pill band-' + b.key + '">' + b.label +
-        '</span></td><td></td><td></td><td><button class="del" type="button" aria-label="Remove risk">\u00d7</button></td>';
+        '</span></td><td data-k="Treat"></td><td><button class="del" type="button" aria-label="Remove risk">\u00d7</button></td>';
       tr.children[0].textContent = r.title;
-      if (r.asset) {
-        var sub = document.createElement('span');
-        sub.className = 'sub';
-        sub.style.cssText = 'display:block;font-size:11.5px;color:var(--text-muted);margin-top:2px';
-        sub.textContent = r.asset;
-        tr.children[0].appendChild(sub);
-      }
+      var sub = document.createElement('span');
+      sub.className = 'sub-line';
+      sub.textContent = [r.asset, r.owner].filter(Boolean).join(' \u00b7 ');
+      if (sub.textContent) tr.children[0].appendChild(sub);
       tr.children[5].textContent = r.treatment;
-      tr.children[6].textContent = r.owner || '\u2014';
       tr.lastElementChild.firstChild.addEventListener('click', function () {
         risks = risks.filter(function (x) { return x.id !== r.id; });
         paintTable();

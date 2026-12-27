@@ -98,7 +98,7 @@
     var r = el('div', 'kv-row');
     r.appendChild(el('span', 'kv-key', key));
     var v = el('span', 'kv-val', value || '\u2014');
-    if (sub) v.appendChild(el('span', 'sub', sub));
+    if (sub) v.appendChild(el('span', 'sub-line', sub));
     r.appendChild(v);
     kv.appendChild(r);
   }

@@ -17,7 +17,7 @@
     { id: 'q12', name: 'Internal audit and management review', ref: '9.2, 9.3' }
   ];
   var LABELS = ['Not in place', 'Planned', 'Partly', 'In place'];
-  var CIRC = 314.16;
+  var CIRC = 276.5;
 
   var form = document.getElementById('gapForm');
   var showBtn = document.getElementById('showBtn');
