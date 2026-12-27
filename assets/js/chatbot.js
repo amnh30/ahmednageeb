@@ -484,6 +484,19 @@
     return text.slice(0, max).replace(/[\s,;:.!?-]+\S*$/, "") + "\u2026";
   }
 
+  // The heading a line sits under, so the assistant can explain the line in
+  // the context of the card or section it belongs to instead of on its own.
+  function contextLabel(el) {
+    var node = el;
+    for (var i = 0; i < 6 && node; i += 1) {
+      node = node.parentElement;
+      if (!node || !node.querySelector) continue;
+      var head = node.querySelector("h1, h2, h3");
+      if (head && flatText(head)) return clip(flatText(head), 70);
+    }
+    return "";
+  }
+
   function genericQuestion(el) {
     var text = flatText(el);
     var tag = el.tagName.toLowerCase();
@@ -493,6 +506,10 @@
     if (text.length < (isHeading ? 4 : 25)) return "";
     if (isHeading) {
       return 'What does "' + clip(text, 90) + '" cover in Ahmed\'s work?';
+    }
+    var context = contextLabel(el);
+    if (context) {
+      return 'On Ahmed\'s site, under "' + context + '": "' + clip(text, 170) + '". What does that mean?';
     }
     return 'Explain this line from Ahmed\'s portfolio: "' + clip(text, 180) + '"';
   }
