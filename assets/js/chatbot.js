@@ -411,10 +411,16 @@
     {
       sel: ".metric-card",
       build: function (card) {
-        // The number is mid-animation when the page loads, so the question uses
-        // the label only and never a half-counted figure.
+        // The visible number is mid-animation on load, so the real value comes
+        // from data-target and the label says what the figure counts.
         var label = flatText(card.querySelector(".metric-label"));
-        return label ? "What does the " + label + " figure mean in Ahmed's work?" : "";
+        var num = card.querySelector(".count-up[data-target]");
+        var suffix = num && num.nextElementSibling ? flatText(num.nextElementSibling) : "";
+        var value = num ? num.getAttribute("data-target") + suffix : "";
+        var phrase = (value ? value + " " : "") + label;
+        return phrase.trim()
+          ? 'On Ahmed\'s site, a headline figure reads "' + phrase.trim() + '". What does it represent in his work?'
+          : "";
       }
     },
     {
