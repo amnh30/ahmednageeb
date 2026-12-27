@@ -2605,3 +2605,34 @@
     }
 
     .footer-links a:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+    /* Click-to-ask targets beyond the cards */
+    .cred-strip .cred-chip[data-cvask],
+    .metric-card[data-cvask],
+    .expertise-card[data-cvask],
+    .pillar-card[data-cvask],
+    .pub-card[data-cvask],
+    .edu-card[data-cvask] { cursor: pointer; }
+
+    .cred-strip .cred-chip[data-cvask]:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-cyan);
+    }
+
+    .metric-card[data-cvask]:hover,
+    .expertise-card[data-cvask]:hover,
+    .pillar-card[data-cvask]:hover,
+    .pub-card[data-cvask]:hover,
+    .edu-card[data-cvask]:hover {
+      box-shadow: 0 0 0 1px var(--border-accent), 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .cred-strip .cred-chip[data-cvask]:focus-visible,
+    .metric-card[data-cvask]:focus-visible,
+    .expertise-card[data-cvask]:focus-visible,
+    .pillar-card[data-cvask]:focus-visible,
+    .pub-card[data-cvask]:focus-visible,
+    .edu-card[data-cvask]:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }

@@ -374,51 +374,106 @@
     });
   }
 
-  // Click-to-ask: every certificate, case study and role card is a press
-  // target that opens the chat with a question about that specific item.
+  // Click-to-ask: every readable entry on the page is a press target that
+  // opens the chat with a question about that entry. Backgrounds, the nav and
+  // the page's own controls stay inert.
   function flatText(el) {
     return (el ? el.textContent : "").replace(/\s+/g, " ").trim();
   }
 
-  function questionForCard(card) {
-    if (card.classList.contains("cert-card")) {
-      var acronym = flatText(card.querySelector(".cert-acronym"));
-      var title = flatText(card.querySelector(".cert-title"));
-      var name = acronym || title;
-      if (acronym && title && title.toLowerCase().indexOf(acronym.toLowerCase()) === -1) {
-        name = acronym + " (" + title + ")";
+  var CVASK_RULES = [
+    {
+      sel: "#certGrid .cert-card",
+      build: function (card) {
+        var acronym = flatText(card.querySelector(".cert-acronym"));
+        var title = flatText(card.querySelector(".cert-title"));
+        var name = acronym || title;
+        if (acronym && title && title.toLowerCase().indexOf(acronym.toLowerCase()) === -1) {
+          name = acronym + " (" + title + ")";
+        }
+        return name ? "What is " + name + " and why does it matter for Ahmed's work?" : "";
       }
-      return name ? "What is " + name + " and why does it matter for Ahmed's work?" : "";
+    },
+    {
+      sel: ".cred-strip .cred-chip",
+      build: function (chip) {
+        var label = flatText(chip);
+        return label ? "What is " + label + " and where does it fit in Ahmed's work?" : "";
+      }
+    },
+    {
+      sel: ".metric-card",
+      build: function (card) {
+        var label = flatText(card.querySelector(".metric-label"));
+        var value = flatText(card.querySelector(".metric-value"));
+        if (!label) return "";
+        return "What does the " + label + " figure" + (value ? " (" + value + ")" : "") + " mean in Ahmed's work?";
+      }
+    },
+    {
+      sel: ".expertise-card",
+      build: function (card) {
+        var title = flatText(card.querySelector("h3"));
+        return title ? "What does " + title + " cover in Ahmed's work?" : "";
+      }
+    },
+    {
+      sel: ".pillar-card",
+      build: function (card) {
+        var title = flatText(card.querySelector("h3"));
+        return title ? "Tell me about " + title + "." : "";
+      }
+    },
+    {
+      sel: "#projects .case-card",
+      build: function (card) {
+        var heading = flatText(card.querySelector("h3"));
+        return heading ? "Tell me about the " + heading + " project." : "";
+      }
+    },
+    {
+      sel: "#experience .role-card",
+      build: function (card) {
+        var role = flatText(card.querySelector(".role-title"));
+        var org = flatText(card.querySelector(".role-org a")) || flatText(card.querySelector(".role-org"));
+        if (!role) return "";
+        return org
+          ? "What does Ahmed do as " + role + " at " + org + "?"
+          : "Tell me about Ahmed's " + role + " role.";
+      }
+    },
+    {
+      sel: ".pub-card",
+      build: function (card) {
+        var title = flatText(card.querySelector("h3"));
+        return title ? "Tell me about the guide " + title + "." : "";
+      }
+    },
+    {
+      sel: ".edu-card",
+      build: function (card) {
+        var title = flatText(card.querySelector(".edu-school")) || flatText(card.querySelector("h3"));
+        return title ? "Tell me about " + title + " in Ahmed's background." : "";
+      }
     }
-    if (card.classList.contains("case-card")) {
-      var heading = flatText(card.querySelector("h3"));
-      return heading ? "Tell me about the " + heading + " project." : "";
-    }
-    if (card.classList.contains("role-card")) {
-      var role = flatText(card.querySelector(".role-title"));
-      var org = flatText(card.querySelector(".role-org a")) || flatText(card.querySelector(".role-org"));
-      if (!role) return "";
-      return org
-        ? "What does Ahmed do as " + role + " at " + org + "?"
-        : "Tell me about Ahmed's " + role + " role.";
-    }
-    return "";
-  }
+  ];
 
   (function wireClickToAsk() {
-    var cards = document.querySelectorAll("#certGrid .cert-card, #projects .case-card, #experience .role-card");
     var wired = 0;
-    Array.prototype.forEach.call(cards, function (card) {
-      var question = questionForCard(card);
-      if (!question) return;
-      card.setAttribute("data-cvask", question);
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", "Ask the assistant about this entry");
-      wired += 1;
+    CVASK_RULES.forEach(function (rule) {
+      Array.prototype.forEach.call(document.querySelectorAll(rule.sel), function (el) {
+        if (el.hasAttribute("data-cvask")) return;
+        var question = rule.build(el);
+        if (!question) return;
+        el.setAttribute("data-cvask", question);
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-label", "Ask the assistant about this entry");
+        wired += 1;
+      });
     });
     if (!wired) return;
-    var heads = document.querySelectorAll("#certifications .section-head, #projects .section-head, #experience .section-head");
+    var heads = document.querySelectorAll("#expertise .section-head, #experience .section-head, #projects .section-head, #certifications .section-head, #education .section-head, #publications .section-head, #leadership .section-head");
     Array.prototype.forEach.call(heads, function (head) {
       if (head.querySelector(".cvask-hint")) return;
       var hint = document.createElement("p");
