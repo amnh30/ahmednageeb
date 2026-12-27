@@ -504,10 +504,13 @@
     // A two-word label such as "Week 1" has nothing to explain, so body text
     // has to carry a real sentence before it becomes a press target.
     if (text.length < (isHeading ? 4 : 25)) return "";
+    var context = contextLabel(el);
     if (isHeading) {
+      if (context && context.toLowerCase() !== text.toLowerCase()) {
+        return 'On Ahmed\'s site, in "' + context + '": what does "' + clip(text, 90) + '" mean?';
+      }
       return 'What does "' + clip(text, 90) + '" cover in Ahmed\'s work?';
     }
-    var context = contextLabel(el);
     if (context) {
       return 'On Ahmed\'s site, under "' + context + '": "' + clip(text, 170) + '". What does that mean?';
     }
