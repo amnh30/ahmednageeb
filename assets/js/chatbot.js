@@ -366,6 +366,7 @@
 
   if (chips) {
     chips.addEventListener("click", function (event) {
+      if (event.target.closest("#cvChatBook")) { startBooking(); return; }
       var cv = event.target.closest("#cvChatCv");
       if (cv) { sendCv(); return; }
       var btn = event.target.closest("button[data-q]");
