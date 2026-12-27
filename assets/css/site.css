@@ -1748,6 +1748,77 @@
       color: var(--accent-cyan);
     }
 
+    /* Contact pills: one consistent button set instead of panels */
+    .contact-cards {
+      display: block;
+    }
+
+    .contact-item.featured-cal {
+      margin-bottom: 12px;
+    }
+
+    .contact-item.featured-cal .btn {
+      flex: 0 0 auto;
+      width: auto;
+      align-self: center;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s, color 0.2s;
+    }
+
+    .contact-pill svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      color: var(--accent-cyan);
+    }
+
+    .contact-pill:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .contact-pill:active {
+      transform: translateY(0);
+    }
+
+    .contact-pill:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .contact-item.featured-cal {
+        flex-wrap: wrap;
+      }
+      .contact-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
