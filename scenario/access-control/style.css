@@ -520,3 +520,21 @@ h2 {
   .brand-sub { display: none; }
   .navbar .container { padding: 0 16px; }
 }
+
+/* The scenario stylesheet sizes every .btn as a full-width block; the nav one
+   has to stay a small pill. */
+.navbar .nav-actions { width: auto; }
+.navbar .nav-actions .btn {
+  width: auto !important;
+  min-height: 0;
+  margin-top: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-mid);
+}
+.navbar .nav-actions .btn:hover {
+  color: var(--accent-cyan);
+  border-color: var(--border-accent);
+}
