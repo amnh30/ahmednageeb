@@ -427,14 +427,22 @@
       sel: ".expertise-card",
       build: function (card) {
         var title = flatText(card.querySelector("h3"));
-        return title ? "What does " + title + " cover in Ahmed's work?" : "";
+        if (!title) return "";
+        var body = bodyUnder(card, card.querySelector("h3"));
+        return body
+          ? 'On Ahmed\'s site, under "' + title + '": "' + body + '". What does that cover in his work?'
+          : "What does " + title + " cover in Ahmed's work?";
       }
     },
     {
       sel: ".pillar-card",
       build: function (card) {
         var title = flatText(card.querySelector("h3"));
-        return title ? "Tell me about " + title + "." : "";
+        if (!title) return "";
+        var body = bodyUnder(card, card.querySelector("h3"));
+        return body
+          ? 'On Ahmed\'s site, under "' + title + '": "' + body + '". What does that cover in his work?'
+          : "Tell me about " + title + ".";
       }
     },
     {
@@ -506,6 +514,17 @@
     return "";
   }
 
+  // The words a heading introduces inside its own block, so a heading can be
+  // explained from what sits under it instead of from its label alone.
+  function bodyUnder(el, head) {
+    var block = el.closest ? el.closest(".pillar-card, .expertise-card, li, section, article, div") : null;
+    if (!block) return "";
+    var text = flatText(block);
+    var heading = flatText(head || el);
+    if (heading && text.indexOf(heading) === 0) text = text.slice(heading.length).trim();
+    return clip(text, 220);
+  }
+
   function genericQuestion(el) {
     var text = flatText(el);
     var tag = el.tagName.toLowerCase();
@@ -515,6 +534,11 @@
     if (text.length < (isHeading ? 4 : 25)) return "";
     var context = contextLabel(el);
     if (isHeading) {
+      var under = bodyUnder(el, el);
+      if (under && under.length > 40) {
+        return 'On Ahmed\'s site, the heading "' + clip(text, 80) + '" introduces: "' + under +
+          '". What does that cover in Ahmed\'s work?';
+      }
       if (context && context.toLowerCase() !== text.toLowerCase()) {
         return 'On Ahmed\'s site, in "' + context + '": what does "' + clip(text, 90) + '" mean?';
       }
