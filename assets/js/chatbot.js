@@ -486,9 +486,12 @@
 
   function genericQuestion(el) {
     var text = flatText(el);
-    if (text.length < 4) return "";
     var tag = el.tagName.toLowerCase();
-    if (/^h[1-6]$/.test(tag) || el.classList.contains("eyebrow")) {
+    var isHeading = /^h[1-6]$/.test(tag) || el.classList.contains("eyebrow");
+    // A two-word label such as "Week 1" has nothing to explain, so body text
+    // has to carry a real sentence before it becomes a press target.
+    if (text.length < (isHeading ? 4 : 25)) return "";
+    if (isHeading) {
       return 'What does "' + clip(text, 90) + '" cover in Ahmed\'s work?';
     }
     return 'Explain this line from Ahmed\'s portfolio: "' + clip(text, 180) + '"';
