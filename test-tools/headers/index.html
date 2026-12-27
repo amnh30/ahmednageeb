@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email header analyzer | Ahmed Nageeb</title>
+<meta name="description" content="Paste raw email headers to read the SPF, DKIM and DMARC results the receiving server recorded, the addresses, and the Received chain.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#paste">Skip to the paste box</a>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="https://amnh30.github.io/ahmednageeb/" class="brand" aria-label="Ahmed Nageeb Home">
+      <span class="brand-mark">AN</span>
+      <span class="brand-text">
+        <span class="brand-name">Ahmed Nageeb</span>
+        <span class="brand-sub">Cybersecurity &amp; GRC</span>
+      </span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#expertise">Expertise</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#projects">Case Studies</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#certifications">Credentials</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#publications">Publications</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#leadership">Leadership</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/services/">Services</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="navbtn" href="https://flowcv.com/resume/3isqbp27iu">CV</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#projects">Featured Case Studies</a>
+    <a href="https://amnh30.github.io/ahmednageeb/services/">Services</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a>
+  </div>
+</header>
+
+<div class="preview-bar">
+  <div class="container">
+    <span class="preview-tag">Preview</span>
+    <p class="preview-note">Test build. Nothing here is linked from the site yet.</p>
+    <div class="preview-switch">
+      <a href="../">All three</a>
+      <a href="../risk/">Risk calculator</a>
+      <a href="./" aria-current="page">Header analyzer</a>
+      <a href="../gap/">Gap checker</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap page">
+  <p class="eyebrow">Email security &middot; 02</p>
+  <h1>Email header analyzer</h1>
+  <p class="lead">Paste the raw headers of a message and this reads what the receiving server recorded: the SPF, DKIM and DMARC results, who the message claims to come from, where replies would go, and the path it travelled.</p>
+  <p class="meta">It reports what is in the text. Where a header is missing it says so rather than guessing.</p>
+</main>
+
+<main class="wrap">
+  <div class="grid split">
+    <section class="panel" id="paste">
+      <div class="panel-head">
+        <h2 class="panel-title">Raw headers</h2>
+        <p class="panel-hint">Ctrl+U in most clients, or "Show original"</p>
+      </div>
+      <form id="hdrForm" autocomplete="off">
+        <div class="field">
+          <label for="raw" class="sr">Raw message headers</label>
+          <textarea id="raw" name="raw" spellcheck="false" rows="16" placeholder="Authentication-Results: mx.example.com;&#10;  spf=pass smtp.mailfrom=example.com;&#10;  dkim=pass header.d=example.com;&#10;  dmarc=pass header.from=example.com&#10;From: ...&#10;Received: from ..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit">Analyze</button>
+          <button class="btn btn-secondary" type="button" id="exampleBtn">Load example</button>
+          <button class="btn btn-secondary" type="button" id="clearBtn">Clear</button>
+        </div>
+      </form>
+      <p class="note" style="margin-top:16px">Nothing is uploaded. The text is parsed in this tab and gone when you close it.</p>
+    </section>
+
+    <div class="stack" id="results" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Authentication results</h2>
+          <p class="panel-hint" id="authBy"></p>
+        </div>
+        <div class="auth-row">
+          <div class="auth-card">
+            <span class="auth-name">SPF</span>
+            <span class="auth-val" id="spfVal">not stated</span>
+            <span class="auth-detail" id="spfDetail"></span>
+          </div>
+          <div class="auth-card">
+            <span class="auth-name">DKIM</span>
+            <span class="auth-val" id="dkimVal">not stated</span>
+            <span class="auth-detail" id="dkimDetail"></span>
+          </div>
+          <div class="auth-card">
+            <span class="auth-name">DMARC</span>
+            <span class="auth-val" id="dmarcVal">not stated</span>
+            <span class="auth-detail" id="dmarcDetail"></span>
+          </div>
+        </div>
+        <p class="note" style="margin-top:14px">"Not stated" means the pasted text does not record a result for it. That is not a failure: it means this message carries no answer either way.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Addresses</h2>
+        </div>
+        <div class="kv" id="kv"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Received chain</h2>
+          <p class="panel-hint" id="hopCount"></p>
+        </div>
+        <ol class="hops" id="hops"></ol>
+        <p class="note" style="margin-top:14px">Read from the bottom up: the last entry is the hop that first accepted the message, the top one is the receiving server closest to you.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">What the text shows</h2>
+        </div>
+        <div id="flags"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>These are results a receiving server wrote into the message. They describe the message at that hop, and they are not a judgement about whether the sender is trustworthy: a correctly authenticated message can still be a fraud.</p>
+    <p>Preview build for review. No cookies, no local storage, no analytics, no server.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var b = document.getElementById('menuBtn'), d = document.getElementById('mobileDrawer');
+    if (b && d) b.addEventListener('click', function () { b.setAttribute('aria-expanded', String(d.classList.toggle('open'))); });
+  })();
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

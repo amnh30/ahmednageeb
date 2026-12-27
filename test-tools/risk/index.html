@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk calculator | Ahmed Nageeb</title>
+<meta name="description" content="Score risks on a 5x5 likelihood and impact matrix, see them on a heat map, and export the register as CSV.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#form">Skip to the risk form</a>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="https://amnh30.github.io/ahmednageeb/" class="brand" aria-label="Ahmed Nageeb Home">
+      <span class="brand-mark">AN</span>
+      <span class="brand-text">
+        <span class="brand-name">Ahmed Nageeb</span>
+        <span class="brand-sub">Cybersecurity &amp; GRC</span>
+      </span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#expertise">Expertise</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#projects">Case Studies</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#certifications">Credentials</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#publications">Publications</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#leadership">Leadership</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/services/">Services</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="navbtn" href="https://flowcv.com/resume/3isqbp27iu">CV</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#projects">Featured Case Studies</a>
+    <a href="https://amnh30.github.io/ahmednageeb/services/">Services</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a>
+  </div>
+</header>
+
+<div class="preview-bar">
+  <div class="container">
+    <span class="preview-tag">Preview</span>
+    <p class="preview-note">Test build. Nothing here is linked from the site yet.</p>
+    <div class="preview-switch">
+      <a href="../">All three</a>
+      <a href="./" aria-current="page">Risk calculator</a>
+      <a href="../headers/">Header analyzer</a>
+      <a href="../gap/">Gap checker</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap page">
+  <p class="eyebrow">GRC tools &middot; 01</p>
+  <h1>Risk calculator</h1>
+  <p class="lead">Rate each risk on likelihood and impact, one to five. The score is the product, and the matrix below reads it against the acceptance criteria: low, medium, high, extreme.</p>
+</main>
+
+<main class="wrap">
+  <div class="grid split-wide">
+    <section class="panel" id="form">
+      <div class="panel-head">
+        <h2 class="panel-title">Add a risk</h2>
+        <p class="panel-hint">Nothing is saved until you export</p>
+      </div>
+      <form id="riskForm" autocomplete="off">
+        <div class="field">
+          <label for="riskTitle">Risk</label>
+          <input type="text" id="riskTitle" name="title" maxlength="140" placeholder="e.g. Supplier holds production access with no review" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="riskAsset">Asset or process</label>
+            <input type="text" id="riskAsset" name="asset" maxlength="80" placeholder="Payments platform">
+          </div>
+          <div class="field">
+            <label for="riskOwner">Risk owner</label>
+            <input type="text" id="riskOwner" name="owner" maxlength="60" placeholder="Head of Ops">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="panel-title" style="margin-bottom:2px">Likelihood</span>
+          <div class="scale" id="scaleL">
+            <label class="scale-opt"><input type="radio" name="likelihood" value="1" checked><span class="scale-num">1</span><span class="scale-text"><span class="scale-name">Rare</span><span class="scale-desc">Not expected in the next three years</span></span></label>
+            <label class="scale-opt"><input type="radio" name="likelihood" value="2"><span class="scale-num">2</span><span class="scale-text"><span class="scale-name">Unlikely</span><span class="scale-desc">Could occur once in three years</span></span></label>
+            <label class="scale-opt"><input type="radio" name="likelihood" value="3"><span class="scale-num">3</span><span class="scale-text"><span class="scale-name">Possible</span><span class="scale-desc">Could occur about once a year</span></span></label>
+            <label class="scale-opt"><input type="radio" name="likelihood" value="4"><span class="scale-num">4</span><span class="scale-text"><span class="scale-name">Likely</span><span class="scale-desc">Could occur several times a year</span></span></label>
+            <label class="scale-opt"><input type="radio" name="likelihood" value="5"><span class="scale-num">5</span><span class="scale-text"><span class="scale-name">Almost certain</span><span class="scale-desc">Expected monthly or more often</span></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="panel-title" style="margin-bottom:2px">Impact</span>
+          <div class="scale" id="scaleI">
+            <label class="scale-opt"><input type="radio" name="impact" value="1" checked><span class="scale-num">1</span><span class="scale-text"><span class="scale-name">Insignificant</span><span class="scale-desc">Absorbed by day-to-day operations; no external visibility</span></span></label>
+            <label class="scale-opt"><input type="radio" name="impact" value="2"><span class="scale-num">2</span><span class="scale-text"><span class="scale-name">Minor</span><span class="scale-desc">Limited internal disruption; small cost or rework</span></span></label>
+            <label class="scale-opt"><input type="radio" name="impact" value="3"><span class="scale-num">3</span><span class="scale-text"><span class="scale-name">Moderate</span><span class="scale-desc">Service degraded, or a near-miss that has to be recorded</span></span></label>
+            <label class="scale-opt"><input type="radio" name="impact" value="4"><span class="scale-num">4</span><span class="scale-text"><span class="scale-name">Major</span><span class="scale-desc">Regulatory notification, customer-visible outage, or a material financial loss</span></span></label>
+            <label class="scale-opt"><input type="radio" name="impact" value="5"><span class="scale-num">5</span><span class="scale-text"><span class="scale-name">Severe</span><span class="scale-desc">Licence to operate at risk; prolonged outage; fine, litigation or lost contracts</span></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="riskTreatment">Treatment</label>
+          <select id="riskTreatment" name="treatment">
+            <option value="Treat">Treat &mdash; reduce likelihood or impact with a control</option>
+            <option value="Transfer">Transfer &mdash; insurance, contract or outsourcing</option>
+            <option value="Avoid">Avoid &mdash; stop the activity that carries the risk</option>
+            <option value="Accept">Accept &mdash; carry it knowingly, with a review date</option>
+            <option value="Undecided">Undecided</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit">Add to register</button>
+          <button class="btn btn-secondary" type="button" id="exampleBtn">Load example</button>
+          <button class="btn btn-secondary" type="button" id="resetBtn">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Current score</h2>
+          <p class="panel-hint">Click a cell to set both axes</p>
+        </div>
+        <div class="score-box">
+          <span class="score-num" id="scoreNum">1</span>
+          <span class="score-side">
+            <span class="score-band" id="scoreBand">Low</span>
+            <span class="score-calc" id="scoreCalc">likelihood 1 &times; impact 1</span>
+          </span>
+        </div>
+
+        <div class="heat" id="heat" role="group" aria-label="Risk matrix, likelihood against impact"></div>
+
+        <div class="legend">
+          <span><i class="band-low"></i>Low 1&ndash;4</span>
+          <span><i class="band-medium"></i>Medium 5&ndash;9</span>
+          <span><i class="band-high"></i>High 10&ndash;14</span>
+          <span><i class="band-critical"></i>Extreme 15&ndash;25</span>
+        </div>
+
+        <p class="note" style="margin-top:14px">The matrix prioritises, it does not decide. An extreme score goes to the risk owner and to management review whatever the treatment says, and a low score still gets a review date.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="panel register">
+    <div class="panel-head">
+      <h2 class="panel-title">Register <span id="regCount">(0)</span></h2>
+      <button class="linkbtn" type="button" id="csvBtn">Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table id="regTable">
+        <thead>
+          <tr><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Rating</th><th>Treatment</th><th>Owner</th><th></th></tr>
+        </thead>
+        <tbody id="regBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="regEmpty">No risks scored yet. Add one on the left, or load the example.</p>
+    <p class="note" style="margin-top:14px">This page keeps everything in memory only, so a refresh clears it. Export the CSV before you close the tab: it opens in Excel with the columns named.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Bands: 1&ndash;4 low, 5&ndash;9 medium, 10&ndash;14 high, 15&ndash;25 extreme. Score = likelihood &times; impact, with the scales written the way ISO 31000 and NIST SP 800-30 present them.</p>
+    <p>Preview build for review. No cookies, no local storage, no analytics, no server.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var b = document.getElementById('menuBtn'), d = document.getElementById('mobileDrawer');
+    if (b && d) b.addEventListener('click', function () { b.setAttribute('aria-expanded', String(d.classList.toggle('open'))); });
+  })();
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

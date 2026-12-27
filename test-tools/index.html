@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools preview | Ahmed Nageeb</title>
+<meta name="description" content="Preview build of three browser-only security tools: a 5x5 risk calculator, an email header analyzer and an ISO 27001 gap checker.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tools">Skip to the tools</a>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="https://amnh30.github.io/ahmednageeb/" class="brand" aria-label="Ahmed Nageeb Home">
+      <span class="brand-mark">AN</span>
+      <span class="brand-text">
+        <span class="brand-name">Ahmed Nageeb</span>
+        <span class="brand-sub">Cybersecurity &amp; GRC</span>
+      </span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#expertise">Expertise</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#projects">Case Studies</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#certifications">Credentials</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#publications">Publications</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#leadership">Leadership</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/services/">Services</a></li>
+        <li><a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="navbtn" href="https://flowcv.com/resume/3isqbp27iu">CV</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#projects">Featured Case Studies</a>
+    <a href="https://amnh30.github.io/ahmednageeb/services/">Services</a>
+    <a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a>
+  </div>
+</header>
+
+<div class="preview-bar">
+  <div class="container">
+    <span class="preview-tag">Preview</span>
+    <p class="preview-note">Test build. Nothing here is linked from the site yet.</p>
+    <div class="preview-switch">
+      <a href="./" aria-current="page">All three</a>
+      <a href="risk/">Risk calculator</a>
+      <a href="headers/">Header analyzer</a>
+      <a href="gap/">Gap checker</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap page" id="tools">
+  <p class="eyebrow">Tools</p>
+  <h1>Three tools that run in the browser</h1>
+  <p class="lead">Each one runs entirely in the page. No account, no server, no quota, and nothing leaves the tab: whatever you paste or score stays in memory until you close it.</p>
+  <p class="meta">Preview build &middot; 27 Dec 2026</p>
+
+  <div class="hub">
+    <a class="hub-card" href="risk/">
+      <span class="hub-num">01</span>
+      <h2 class="hub-title">Risk calculator</h2>
+      <p class="hub-desc">Score each risk on a 5&times;5 likelihood and impact matrix, watch the heat map fill in, and export the register as CSV.</p>
+      <span class="hub-go">Open &rarr;</span>
+    </a>
+    <a class="hub-card" href="headers/">
+      <span class="hub-num">02</span>
+      <h2 class="hub-title">Email header analyzer</h2>
+      <p class="hub-desc">Paste raw headers to read the SPF, DKIM and DMARC results the receiving server recorded, plus the addresses and the Received chain.</p>
+      <span class="hub-go">Open &rarr;</span>
+    </a>
+    <a class="hub-card" href="gap/">
+      <span class="hub-num">03</span>
+      <h2 class="hub-title">ISO 27001 gap checker</h2>
+      <p class="hub-desc">Twelve questions on how far the ISMS has got, scored into a readiness percentage with the weakest areas named.</p>
+      <span class="hub-go">Open &rarr;</span>
+    </a>
+  </div>
+
+  <footer class="foot">
+    <p>These pages sit on the portfolio's test path and are marked noindex. Nothing is stored: no cookies, no local storage, no analytics, no backend calls.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var menuBtn = document.getElementById('menuBtn');
+    var drawer = document.getElementById('mobileDrawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        var open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+  })();
+</script>
+</body>
+</html>
