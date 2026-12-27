@@ -402,10 +402,10 @@
     {
       sel: ".metric-card",
       build: function (card) {
+        // The number is mid-animation when the page loads, so the question uses
+        // the label only and never a half-counted figure.
         var label = flatText(card.querySelector(".metric-label"));
-        var value = flatText(card.querySelector(".metric-value"));
-        if (!label) return "";
-        return "What does the " + label + " figure" + (value ? " (" + value + ")" : "") + " mean in Ahmed's work?";
+        return label ? "What does the " + label + " figure mean in Ahmed's work?" : "";
       }
     },
     {
