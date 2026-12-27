@@ -466,8 +466,13 @@
     {
       sel: ".pub-card",
       build: function (card) {
-        var title = flatText(card.querySelector("h3"));
-        return title ? "Tell me about the guide " + title + "." : "";
+        var head = card.querySelector("h3");
+        var title = flatText(head);
+        if (!title) return "";
+        var body = bodyUnder(card, head);
+        return body
+          ? 'On Ahmed\'s site, the guide "' + title + '" is described as: "' + body + '". What is it about?'
+          : "Tell me about the guide " + title + ".";
       }
     },
     {
@@ -480,8 +485,13 @@
     {
       sel: ".service-card",
       build: function (card) {
-        var title = flatText(card.querySelector("h3")) || flatText(card.querySelector("h2"));
-        return title ? "Tell me about the " + title + " service." : "";
+        var head = card.querySelector("h2") || card.querySelector("h3");
+        var title = flatText(head);
+        if (!title) return "";
+        var body = bodyUnder(card, head);
+        return body
+          ? 'On Ahmed\'s site, the service "' + title + '" is described as: "' + body + '". What does it involve?'
+          : "Tell me about the " + title + " service.";
       }
     },
   ];
@@ -521,7 +531,7 @@
     if (!block) return "";
     var text = flatText(block);
     var heading = flatText(head || el);
-    if (heading && text.indexOf(heading) === 0) text = text.slice(heading.length).trim();
+    if (heading) text = text.split(heading).join(" ").replace(/\s+/g, " ").trim();
     return clip(text, 220);
   }
 
@@ -537,7 +547,7 @@
       var under = bodyUnder(el, el);
       if (under && under.length > 40) {
         return 'On Ahmed\'s site, the heading "' + clip(text, 80) + '" introduces: "' + under +
-          '". What does that cover in Ahmed\'s work?';
+          '". What does that mean?';
       }
       if (context && context.toLowerCase() !== text.toLowerCase()) {
         return 'On Ahmed\'s site, in "' + context + '": what does "' + clip(text, 90) + '" mean?';
