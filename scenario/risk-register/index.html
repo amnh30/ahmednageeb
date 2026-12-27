@@ -14,15 +14,50 @@
 <body>
 <a class="skip" href="#stage">Skip to the scenario</a>
 
-<header class="topbar">
-    <div class="wrap topbar-inner">
-        <a class="brand" id="brand" href="/">
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="https://amnh30.github.io/ahmednageeb/" class="brand" id="brand" aria-label="Ahmed Nageeb Home">
             <span class="brand-mark">AN</span>
-            <span class="brand-name">Ahmed Nageeb</span>
+            <span class="brand-text">
+                <span class="brand-name">Ahmed Nageeb</span>
+                <span class="brand-sub">Cybersecurity &amp; GRC</span>
+            </span>
         </a>
-        <p class="topbar-meta" id="topbar-meta"></p>
+        <nav aria-label="Primary Navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#expertise">Expertise</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#projects">Case Studies</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#certifications">Credentials</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#publications">Publications</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#leadership">Leadership</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/services/">Services</a></li>
+                <li><a href="https://amnh30.github.io/ahmednageeb/#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a class="btn btn-ghost" href="https://flowcv.com/resume/3isqbp27iu">CV</a>
+            <button class="menu-btn" type="button" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="https://amnh30.github.io/ahmednageeb/#overview">Overview</a>
+        <a href="https://amnh30.github.io/ahmednageeb/#experience">Experience</a>
+        <a href="https://amnh30.github.io/ahmednageeb/#projects">Featured Case Studies</a>
+        <a href="https://amnh30.github.io/ahmednageeb/#certifications">Certifications &amp; Training</a>
+        <a href="https://amnh30.github.io/ahmednageeb/services/">Services</a>
+        <a href="https://amnh30.github.io/ahmednageeb/#contact">Languages &amp; Contact</a>
     </div>
 </header>
+
+<div class="scenario-bar">
+    <div class="container">
+        <p class="topbar-meta" id="topbar-meta"></p>
+    </div>
+</div>
 
 <main class="wrap">
     <section class="hero">
@@ -37,11 +72,23 @@
 
     <footer class="foot">
         <p id="footnote"></p>
-        <p><a id="back" href="/">Back to the portfolio</a></p>
+        <p hidden><a id="back" href="/">Back to the portfolio</a></p>
     </footer>
 </main>
 
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script>
+    (function () {
+        var menuBtn = document.getElementById('menuBtn');
+        var drawer = document.getElementById('mobileDrawer');
+        if (menuBtn && drawer) {
+            menuBtn.addEventListener('click', function () {
+                var open = drawer.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', String(open));
+            });
+        }
+    })();
+</script>
 </body>
 </html>
