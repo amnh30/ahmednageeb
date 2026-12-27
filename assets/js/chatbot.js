@@ -372,9 +372,18 @@
     });
   }
 
-  // Click-to-ask: every readable entry on the page is a press target that
-  // opens the chat with a question about that entry. Backgrounds, the nav and
-  // the page's own controls stay inert.
+  // ---------------------------------------------------------------------
+  // Click-to-ask: every readable thing on a page explains itself.
+  //
+  // Two passes. The specific rules below know the portfolio's own cards and
+  // ask a sharper question about each. A generic pass then covers every
+  // remaining line of text - headings, eyebrow labels, paragraphs, list
+  // items, table cells, small print - on every page of the site.
+  //
+  // Anything that already has a job keeps it: links navigate, buttons act,
+  // the nav scrolls to its section, form controls take input. None of those
+  // is turned into a chat trigger.
+  // ---------------------------------------------------------------------
   function flatText(el) {
     return (el ? el.textContent : "").replace(/\s+/g, " ").trim();
   }
@@ -453,24 +462,69 @@
         var title = flatText(card.querySelector(".edu-school")) || flatText(card.querySelector("h3"));
         return title ? "Tell me about " + title + " in Ahmed's background." : "";
       }
-    }
+    },
+    {
+      sel: ".service-card",
+      build: function (card) {
+        var title = flatText(card.querySelector("h3")) || flatText(card.querySelector("h2"));
+        return title ? "Tell me about the " + title + " service." : "";
+      }
+    },
   ];
 
-  (function wireClickToAsk() {
+  // Every block of plain text is covered by the generic pass.
+  var CVASK_TEXT = "h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption, small, td, th";
+  // ...except anything with a job of its own, the site chrome, and the chat.
+  var CVASK_SKIP = "a, button, input, textarea, select, label, summary, nav, header, " +
+    ".cvchat, #cvChatPanel, #cvChatLauncher, .cvask-hint, script, style, noscript, " +
+    "[hidden], [aria-hidden='true']";
+
+  function clip(text, max) {
+    if (text.length <= max) return text;
+    return text.slice(0, max).replace(/[\s,;:.!?-]+\S*$/, "") + "\u2026";
+  }
+
+  function genericQuestion(el) {
+    var text = flatText(el);
+    if (text.length < 4) return "";
+    var tag = el.tagName.toLowerCase();
+    if (/^h[1-6]$/.test(tag) || el.classList.contains("eyebrow")) {
+      return 'What does "' + clip(text, 90) + '" cover in Ahmed\'s work?';
+    }
+    return 'Explain this line from Ahmed\'s portfolio: "' + clip(text, 180) + '"';
+  }
+
+  function wire(el, question, focusable) {
+    if (!el || !question || el.hasAttribute("data-cvask")) return false;
+    if (el.closest && el.closest(CVASK_SKIP)) return false;
+    if (!el.getClientRects().length) return false;
+    el.setAttribute("data-cvask", question);
+    el.setAttribute("aria-label", "Ask the assistant about this");
+    // Only the cards join the tab order. Adding a stop per paragraph would
+    // make the keyboard path through a long page unusable.
+    if (focusable) {
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+    }
+    return true;
+  }
+
+  function wirePage(root) {
+    var scope = root && root.querySelectorAll ? root : document;
     var wired = 0;
     CVASK_RULES.forEach(function (rule) {
-      Array.prototype.forEach.call(document.querySelectorAll(rule.sel), function (el) {
-        if (el.hasAttribute("data-cvask")) return;
-        var question = rule.build(el);
-        if (!question) return;
-        el.setAttribute("data-cvask", question);
-        el.setAttribute("tabindex", "0");
-        el.setAttribute("role", "button");
-        el.setAttribute("aria-label", "Ask the assistant about this entry");
-        wired += 1;
+      Array.prototype.forEach.call(scope.querySelectorAll(rule.sel), function (el) {
+        if (wire(el, rule.build(el), true)) wired += 1;
       });
     });
-    if (!wired) return;
+    Array.prototype.forEach.call(scope.querySelectorAll(CVASK_TEXT), function (el) {
+      if (wire(el, genericQuestion(el), false)) wired += 1;
+    });
+    return wired;
+  }
+
+  (function wireClickToAsk() {
+    wirePage(document);
     var heads = document.querySelectorAll("#expertise .section-head, #experience .section-head, #projects .section-head, #certifications .section-head, #education .section-head, #publications .section-head, #leadership .section-head");
     Array.prototype.forEach.call(heads, function (head) {
       if (head.querySelector(".cvask-hint")) return;
@@ -481,6 +535,20 @@
       head.appendChild(hint);
     });
   })();
+
+  // The scenario pages redraw the stage on every decision, so new text has to
+  // be wired as it appears.
+  if (window.MutationObserver) {
+    var rewiring = false;
+    new MutationObserver(function () {
+      if (rewiring) return;
+      rewiring = true;
+      window.setTimeout(function () {
+        rewiring = false;
+        wirePage(document);
+      }, 80);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   document.addEventListener("click", function (event) {
     var card = event.target.closest ? event.target.closest("[data-cvask]") : null;
