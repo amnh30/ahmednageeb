@@ -492,7 +492,10 @@
       node = node.parentElement;
       if (!node || !node.querySelector) continue;
       var head = node.querySelector("h1, h2, h3");
-      if (head && flatText(head)) return clip(flatText(head), 70);
+      // The element's own heading is not context for itself.
+      if (head && head !== el && !el.contains(head) && flatText(head)) {
+        return clip(flatText(head), 70);
+      }
     }
     return "";
   }
