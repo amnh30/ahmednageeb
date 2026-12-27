@@ -183,7 +183,6 @@
     var link = document.createElement("a");
     link.className = "cvchat-booklink";
     link.href = bookingLink();
-    link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Pick a time";
     bubble.appendChild(link);
@@ -352,7 +351,6 @@
       link.className = "cvchat-cvlink";
       link.href = CV_URL;
       link.setAttribute("download", "Ahmed-Nageeb-CV.pdf");
-      link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener");
       link.textContent = "Download Ahmed's CV (PDF)";
       bubble.appendChild(link);
